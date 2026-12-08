@@ -10,7 +10,7 @@ terraform {
 # Keep this block after the import: the module keeps resolving the resource names from it.
 module "gcp_org_cce" {
   source          = "cyberark/cce-organization/gcp"
-  version         = "0.1.0"
+  version         = "0.1.1"
   project_id      = var.project_id
   organization_id = var.organization_id
 

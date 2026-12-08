@@ -29,7 +29,7 @@ provider "idsec" {
 # Connect a Google Cloud organization to Connect Cloud Environments (CCE) with Cloud Discovery enabled.
 module "gcp_org_cce" {
   source          = "cyberark/cce-organization/gcp"
-  version         = "0.1.0"
+  version         = "0.1.1"
   project_id      = var.project_id
   organization_id = var.organization_id
   cds = {
