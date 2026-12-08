@@ -1,0 +1,12 @@
+**/.terraform/*
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.out
+*.tfvars
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

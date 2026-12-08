@@ -1,0 +1,40 @@
+# Copy to terraform.tfvars and fill in your values.
+
+# Replace "my-deployment-project-id" with your own deployment project ID.
+project_id      = "my-deployment-project-id"
+
+# Replace "organization-id" with your own numeric Google Cloud organization ID (gcloud organizations list).
+organization_id = "organization-id"
+
+# Services enabled on the module: every onboarded service, plus any you want to add.
+enable_sia         = true
+enable_cds         = false
+enable_secrets_hub = false
+
+# The existing onboarding ID
+onboarding_id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+
+# The CCE scan service account and workload identity pool of that connection:
+#   gcloud iam service-accounts list --project my-deployment-project-id --filter="email~^cce-scan-sa-"
+#   gcloud iam workload-identity-pools list --project my-deployment-project-id --location global --filter="name~cce-wif-pool-"
+# Needed when `cce` is adopted (always the case with an onboarding_id); leave both out for a partial import
+# without a connection, where the module creates its own CCE scan resources.
+cce_service_account_email     = "cce-scan-sa-1a2b3c4d@my-deployment-project-id.iam.gserviceaccount.com"
+cce_workload_identity_pool_id = "cce-wif-pool-5e6f7a8b"
+
+# CDS (required when enable_cds is true and CDS is adopted). CDS names are never read from CCE or derived,
+# so every scheme works. Manual onboarding guide names shown; use the names of your own resources:
+#   gcloud iam service-accounts list --project my-deployment-project-id --filter="email~^cds-"
+#   gcloud iam workload-identity-pools list --project my-deployment-project-id --location global --filter="name~cds-"
+# cds_service_account_id = "cds-account-b0083989"
+# cds_pool_id            = "cds-wif-pool-b0083989"
+# cds_provider_id        = "cds-identity-b0083989"
+# cds_identity_username  = "CDS_ISOLATED_SYSTEM_USER_FOR_GCP_0A73F3FDB008_592221633989"
+# Required with an onboarding_id. Without one, leave unset and the module creates the role:
+# cds_role_id            = "CDSCustomRoleb0083989"
+
+# Partial import: list only the services whose resources exist; the module creates the rest.
+# For example, keep the existing CCE and SIA resources and let the module create CDS:
+#   enable_cds     = true
+#   onboarding_id  = "..."      # an onboarding with only the dpa service
+#   adopt_services = ["cce", "sia"]
